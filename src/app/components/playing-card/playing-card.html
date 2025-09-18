@@ -1,1 +1,32 @@
-<p>playing-card works!</p>
+<div id="card">
+	<div id="inside">
+		<header>
+			<div class="left">
+				<div id="name">{{monster().name}}</div>
+			</div>
+			<div class="right">
+				<div id="hp">{{monster().hp}} HP</div>
+				<img class="energy icon" src="assets/img/electric.png"  alt="Electric"/>
+			</div>
+		</header>
+		<figure id="art">
+			<img src="assets/img/pikachu.png" alt="Pikachu"/>
+			<figcaption>{{monster().figureCaption}}</figcaption>
+		</figure>
+		<div id="capacities">
+			<div class="capacity">
+				<div class="main">
+					<div class="cost">
+						<img class="icon energy" src="assets/img/electric.png" alt="Electric"/>
+						<img class="icon energy" src="assets/img/electric.png" alt="Electric"/>
+					</div>
+					<div class="name">{{monster().attackName}}</div>
+					<div class="damage">{{monster().attackStrength}}</div>
+				</div>
+				<div class="description">
+					{{monster().attackDescription}}
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
