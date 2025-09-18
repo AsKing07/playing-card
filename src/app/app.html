@@ -1,4 +1,13 @@
-<h1>Hello world</h1>
+<div id="search-bar-container">
+    <app-search-bar 
+        [(search)]="search"  
+        (onSubmit)="increaseCount()"
+        (searchChange)="updateSearch($event)"
+    ></app-search-bar>
+</div>
+
+Search: {{search}}  <br>
+Clicked Counter: {{count}}
 <div id="card-list">
     <app-playing-card [my-monster]="monster1" />
     <app-playing-card [my-monster]="monster2" />

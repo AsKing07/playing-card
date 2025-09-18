@@ -1,16 +1,20 @@
 import { Component, signal } from '@angular/core';
 import { PlayingCard } from "./components/playing-card/playing-card";
 import { Monster } from './models/monster.model';
+import { SearchBar } from "./components/search-bar/search-bar";
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
-  imports: [PlayingCard],
+  imports: [PlayingCard, SearchBar],
 
 })
 export class App {
+
+  count: number = 0;
+  search: string= '';
 
   monster1! : Monster;
   monster2! : Monster;
@@ -33,5 +37,12 @@ export class App {
     this.monster2.attackDescription = "Strikes the foe with slender, whiplike vines.";
   }
 
+  increaseCount() {
+    this.count++;
+  }
+
+  updateSearch(value: string) {
+    this.search = value;
+  }
 
 }
