@@ -2,14 +2,18 @@
     <app-search-bar 
         [(search)]="search"  
         (onSubmit)="increaseCount()"
-        (searchChange)="updateSearch($event)"
+        
     ></app-search-bar>
 </div>
 
-Search: {{search}}  <br>
-Clicked Counter: {{count}}
+<!-- Search: {{search}}  <br>
+Clicked Counter: {{count}} -->
+
+
+<button (click)="toggleMonster()" >Toogle Card</button>
+
 <div id="card-list">
-    <app-playing-card [my-monster]="monster1" />
-    <app-playing-card [my-monster]="monster2" />
+    <app-playing-card [my-monster]="selectedMonster()" />
+
  
 </div>

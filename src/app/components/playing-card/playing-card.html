@@ -1,24 +1,24 @@
-<div id="card">
-	<div id="inside">
+<div id="card" >
+	<div id="inside" [style.background-color]="backgroundColor()" >
 		<header>
 			<div class="left">
 				<div id="name">{{monster().name}}</div>
 			</div>
 			<div class="right">
 				<div id="hp">{{monster().hp}} HP</div>
-				<img class="energy icon" src="assets/img/electric.png"  alt="Electric"/>
+				<img class="energy icon" [src]="monsterTypeIcon()" [title]="monsterTypeIcon()"  alt="icone du type du pokemon" />
 			</div>
 		</header>
 		<figure id="art">
-			<img src="assets/img/pikachu.png" alt="Pikachu"/>
+			<img [src]="monster().image"  alt="icone du type du pokemon" [title]="monster.name ? monster.name : 'Unknown'"/>
 			<figcaption>{{monster().figureCaption}}</figcaption>
 		</figure>
 		<div id="capacities">
 			<div class="capacity">
 				<div class="main">
 					<div class="cost">
-						<img class="icon energy" src="assets/img/electric.png" alt="Electric"/>
-						<img class="icon energy" src="assets/img/electric.png" alt="Electric"/>
+						<img class="energy icon" [src]="monsterTypeIcon()" [title]="monsterTypeIcon()" alt="icone du type du pokemon"  />
+						<img class="energy icon" [src]="monsterTypeIcon()" [title]="monsterTypeIcon()"  alt="icone du type du pokemon" />
 					</div>
 					<div class="name">{{monster().attackName}}</div>
 					<div class="damage">{{monster().attackStrength}}</div>
