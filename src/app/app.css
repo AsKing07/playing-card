@@ -11,3 +11,8 @@
     align-items: center;
     padding: 20px;
   }
+
+  .centered {
+    margin-top: 40px;
+    text-align: center;
+  }

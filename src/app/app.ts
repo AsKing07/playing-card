@@ -1,23 +1,27 @@
-import { Component, computed, effect, signal } from '@angular/core';
+import { Component, computed, effect, model, signal } from '@angular/core';
 import { PlayingCard } from "./components/playing-card/playing-card";
 import { Monster } from './models/monster.model';
 import { SearchBar } from "./components/search-bar/search-bar";
 import { MonsterType } from './utils/monster.utils';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-root',
   standalone: true,
   templateUrl: './app.html',
   styleUrls: ['./app.css'],
-  imports: [PlayingCard, SearchBar],
+  imports: [CommonModule,PlayingCard, SearchBar],
 
 })
 export class App {
 
-  count: number = 0;
-  search: string= '';
-
   monsters!: Monster[] ;
+  search = model<string>('');
+  filteredMonsters = computed(()=>{
+    return this.monsters.filter(monster => monster.name.toLowerCase().includes(this.search().toLowerCase()));
+  })
+
+
   selectedMonsterIndex= signal<number>(0);
   selectedMonster = computed(()=>{
     return this.monsters[this.selectedMonsterIndex()];
@@ -48,18 +52,32 @@ export class App {
     monster2.attackDescription = "Strikes the foe with slender, whiplike vines.";
     this.monsters.push(monster2);
 
+    const monster3 = new Monster();
+    monster2.name = "Carapuce";
+    monster2.image = "assets/img/cara.png";
+    monster2.type = MonsterType.WATER;
+    monster2.hp = 60;
+    monster2.figureCaption = "N°003 Car";
+    this.monsters.push(monster3);
+
+    const monster4 = new Monster();
+    monster4.name = "Sala";
+    monster4.image = "assets/img/sala.jpg";
+    monster4.type = MonsterType.FIRE;
+    monster4.hp = 60;
+    monster4.figureCaption = "N°004 Sala";
+    this.monsters.push(monster4);
+
 
     effect(() => {
       console.log(`Le monstre sélectionné est : ${this.selectedMonster().name}`);
     });
   }
 
-  increaseCount() {
-    this.count++;
-  }
+ 
 
   updateSearch(value: string) {
-    this.search = value;
+    this.search.set(value);
   }
 
  toggleMonster() {

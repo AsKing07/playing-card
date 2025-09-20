@@ -1,7 +1,6 @@
 <div id="search-bar-container">
     <app-search-bar 
         [(search)]="search"  
-        (onSubmit)="increaseCount()"
         
     ></app-search-bar>
 </div>
@@ -11,9 +10,30 @@ Clicked Counter: {{count}} -->
 
 
 <button (click)="toggleMonster()" >Toogle Card</button>
+    <div class="centered">
+        Found {{ filteredMonsters().length}} monsters.
+    </div> 
 
 <div id="card-list">
-    <app-playing-card [my-monster]="selectedMonster()" />
+        <!-- <app-playing-card *ngFor="let monster of filteredMonsters()"  [my-monster]="monster" /> -->
+
+
+
+@if (filteredMonsters().length === 0) {
+    <div id="no-results">
+        No results found for "{{search()}}"
+    </div>
+}
+
+@else {
+
+      @for (monster of filteredMonsters(); track monster.name) {
+        <app-playing-card [my-monster]="monster" />
+    }
+
+}
+
+  
 
  
 </div>
