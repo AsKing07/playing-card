@@ -1,0 +1,8 @@
+@if (monsterId()) {
+    <p>Monster {{monsterId()}}</p>
+    <button (click)="next()">Next</button>
+
+}
+@else {
+    <button>Add Generic Monster</button>
+}

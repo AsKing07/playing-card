@@ -1,0 +1,16 @@
+<app-search-bar [(search)]="search"></app-search-bar>
+<div id="card-list">
+    <!-- <app-playing-card *ngFor="let monster of filteredMonsters()"  [my-monster]="monster" /> -->
+    @for (monster of filteredMonsters(); track monster.id) {
+        <app-playing-card [my-monster]="monster"/>
+    } @empty {
+        <div class="centered">No monsters found !</div>
+    }
+</div>
+@if (filteredMonsters().length > 0) 
+{
+    <div class="centered">Found {{filteredMonsters().length}} monsters !</div>
+}
+<div class="centered">
+    <button (click)="addGenericMonster()">Add Generic Monster</button>
+</div><br/><br/>
