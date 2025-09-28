@@ -1,8 +1,111 @@
-@if (monsterId()) {
-    <p>Monster {{monsterId()}}</p>
-    <button (click)="next()">Next</button>
-
+@if (isEditMode()) {
+    <h2>Modifier le monstre : {{monster.name}}</h2>
 }
 @else {
-    <button>Add Generic Monster</button>
+    <h2>Ajouter un nouveau monstre</h2>
 }
+
+
+
+
+<div class="preview">
+    <app-playing-card [my-monster]="monster" />
+</div>
+<!-- <form (submit)="submit($event)" >
+    <div class="form-field">
+        <label for="name">Name</label>
+        <input type="text" id="name" name="name" [formControl]="name" required />
+         @if (name.invalid && (name.dirty || name.touched)) {
+            <div class="error">This field is required.</div>
+        }
+    </div>
+    <button [disabled]="name.invalid"  type="submit">Save</button>
+</form> -->
+<div class="main">
+    <form [formGroup]="formGroup" (submit)="submit($event)">
+        <div class="form-field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" formControlName="name">
+            @if (isFieldValid('name')) {
+                <div class="error">This field is required.</div>
+            }
+        </div>
+        <div class="form-field">
+            <label for="image">Image</label>
+            <input id="image" name="image" type="file" (change)="onFileChange($event)">
+            @if (isFieldValid('image')) {
+                <div class="error">This field is required.</div>
+            }
+        </div>
+        <div class="form-field">
+            <label for="type">Type</label>
+            <select id="type" name="type" formControlName="type">
+            @for (type of monsterTypes; track type) {
+                <option [value]="type">{{type}}</option>
+            }
+            </select>
+        </div>
+        <div class="form-field">
+            <label for="hp">HP</label>
+            <input id="hp" name="hp" type="number" formControlName="hp">
+            @if (isFieldValid('hp')) {
+                @if (formGroup.get('hp')?.hasError('required')) {
+                    <div class="error">A valid number is required.</div>
+                }
+                @if (formGroup.get('hp')?.hasError('min')) {
+                    <div class="error">This field needs to be bigger than 0.</div>
+                }
+                @if (formGroup.get('hp')?.hasError('max')) {
+                    <div class="error">This field needs to be smaller or equal to 200.</div>
+                }
+            }
+        </div>
+        <div class="form-field">
+            <label for="figureCaption">Figure caption</label>
+            <input id="figureCaption" name="figureCaption" type="text" formControlName="figureCaption">
+            @if (isFieldValid('figureCaption')) {
+                <div class="error">This field is required.</div>
+            }
+        </div>
+        <div class="form-field">
+            <label for="attackName">Attack name</label>
+            <input id="attackName" name="attackName" type="text" formControlName="attackName">
+            @if (isFieldValid('attackName')) {
+                <div class="error">This field is required.</div>
+            }
+        </div>
+        <div class="form-field">
+            <label for="attackStrength">Attack strength</label>
+            <input id="attackStrength" name="attackStrength" type="number" formControlName="attackStrength">
+            @if (isFieldValid('attackStrength')) {
+                @if (formGroup.get('attackStrength')?.hasError('required')) {
+                    <div class="error">A valid number is required.</div>
+                }
+                @if (formGroup.get('attackStrength')?.hasError('min')) {
+                    <div class="error">This field needs to be bigger than 0.</div>
+                }
+                @if (formGroup.get('attackStrength')?.hasError('max')) {
+                    <div class="error">This field needs to be smaller or equal to 200.</div>
+                }
+            }
+        </div>
+        <div class="form-field">
+            <label for="attackDescription">Attack Description</label>
+            <input id="attackDescription" name="attackDescription" type="text" formControlName="attackDescription">
+            @if (isFieldValid('attackDescription')) {
+                <div class="error">This field is required.</div>
+            }
+        </div>
+        <div class="button-container">
+            <button type="button" (click)="navigateBack()">Annuler</button>
+            <button type="submit" [disabled]="formGroup.invalid">
+                @if (isEditMode()) {
+                    Modifier
+                }
+                @else {
+                    Ajouter
+                }
+            </button>
+        </div>
+    </form>
+</div>

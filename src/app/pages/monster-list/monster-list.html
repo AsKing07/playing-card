@@ -2,7 +2,7 @@
 <div id="card-list">
     <!-- <app-playing-card *ngFor="let monster of filteredMonsters()"  [my-monster]="monster" /> -->
     @for (monster of filteredMonsters(); track monster.id) {
-        <app-playing-card [my-monster]="monster"/>
+        <app-playing-card (click)="openMonster(monster)"  [my-monster]="monster"/>
     } @empty {
         <div class="centered">No monsters found !</div>
     }

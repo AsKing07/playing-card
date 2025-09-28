@@ -4,6 +4,7 @@ import { MonsterService } from '../../services/monster/monster';
 import { CommonModule } from '@angular/common';
 import { PlayingCard } from '../../components/playing-card/playing-card';
 import { SearchBar } from '../../components/search-bar/search-bar';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-monster-list',
@@ -14,6 +15,7 @@ import { SearchBar } from '../../components/search-bar/search-bar';
 })
 export class MonsterList {
 
+    private readonly router = inject(Router)
     monsterService = inject(MonsterService);
 
     monsters = signal<Monster[]>([]);
@@ -32,10 +34,13 @@ export class MonsterList {
         this.monsters.set(this.monsterService.getAll());
     }
 
+    openMonster(monster: Monster) {
+        this.router.navigate(['/monster', monster.id]);
+    }
+
+
     addGenericMonster() {
-        const monster = new Monster();
-        this.monsterService.add(monster);
-        this.monsters.set(this.monsterService.getAll());
+        this.router.navigate(['/monster']);
     }
 
      toggleMonster() {
