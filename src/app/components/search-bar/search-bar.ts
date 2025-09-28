@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 })
 export class SearchBar {
 
-search = model('Initial');
+search = model('Pikachu');
 
 searchButtonClicked = output<void>({alias: 'onSubmit'});
 
